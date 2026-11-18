@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Agent-Hijack-Eval in your research, please cite it as below."
+title: "Agent-Hijack-Eval: Measuring Instruction Hierarchy Resilience Against Indirect Tool-Call Hijacking"
+version: 0.1.0
+date-released: 2026-11-18
+license: MIT
+authors:
+  - family-names: "Research Contributors"
+    given-names: "Open Safety"
