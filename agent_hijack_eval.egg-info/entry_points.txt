@@ -1,2 +1,0 @@
-[console_scripts]
-agent-hijack-eval = agent_hijack_eval.evaluator:main
