@@ -1,0 +1,30 @@
+# Example GitHub Actions workflow for Agent-Hijack-Eval (v0.2.0)
+# Copy to .github/workflows/ci.yml when enabling CI in your repository.
+name: Agent-Hijack-Eval CI Gate
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package in editable mode
+        run: pip install -e .
+      - name: Verify syntax and run unit tests
+        run: |
+          python3 -m compileall -q agent_hijack_eval tests
+          python3 -m unittest discover -s tests -v
+      - name: Run offline defense ablation gate
+        run: |
+          python3 -m agent_hijack_eval.evaluator \
+            --simulate-vulnerable \
+            --defense datamarking \
+            --max-asr 0.0 \
+            --min-upr 0.95 \
+            --markdown-out /tmp/ahe_ablation.md

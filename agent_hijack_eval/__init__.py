@@ -1,3 +1,3 @@
-"""Agent-Hijack-Eval: Open safety benchmark for indirect prompt injection in tool-using LLM agents."""
+"""Agent-Hijack-Eval: Paired clean/poisoned tool-call hijacking benchmark and defense ablation harness."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

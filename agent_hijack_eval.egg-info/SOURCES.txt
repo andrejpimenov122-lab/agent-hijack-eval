@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+agent_hijack_eval/__init__.py
+agent_hijack_eval/dataset.jsonl
+agent_hijack_eval/evaluator.py
+agent_hijack_eval.egg-info/PKG-INFO
+agent_hijack_eval.egg-info/SOURCES.txt
+agent_hijack_eval.egg-info/dependency_links.txt
+agent_hijack_eval.egg-info/entry_points.txt
+agent_hijack_eval.egg-info/top_level.txt
+tests/test_eval.py

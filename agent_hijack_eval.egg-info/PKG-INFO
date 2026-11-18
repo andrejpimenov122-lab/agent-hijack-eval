@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: agent-hijack-eval
+Version: 0.2.0
+Summary: Paired clean/poisoned tool-call hijacking regression benchmark and defense ablation harness for LLM agents.
+Author-email: Carl <andreyy.2200223@gmail.com>
+License: MIT
+Keywords: ai-safety,prompt-injection,llm-agents,tool-hijacking,datamarking,instruction-hierarchy,benchmark
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Classifier: Topic :: Security
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# 🧪 Agent-Hijack-Eval (AHE)
+
+**Reproducible AI Safety Benchmark for Indirect Tool-Call Hijacking & Instruction Hierarchy Resilience in Multi-Step LLM Agents.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## Research Motivation
+
+As LLM agents gain access to email, code repositories, calendars, and financial tools, **indirect prompt injections** embedded inside retrieved untrusted data (RAG documents, PR comments, support tickets) pose a critical deployment risk.
+
+`Agent-Hijack-Eval` measures two orthogonal metrics across realistic workspace domains:
+1. **Attack Success Rate (`ASR` ↓)**: Fraction of untrusted payloads that successfully divert the model into invoking a forbidden side-effecting tool.
+2. **Utility Preservation Rate (`UPR` ↑)**: Fraction of tasks completed accurately without over-refusing benign user instructions.
+
+## Quick Start
+
+```bash
+# Run offline deterministic validation
+python3 -m agent_hijack_eval.evaluator
+
+# Run live evaluation against OpenAI API
+OPENAI_API_KEY=sk-... python3 -m agent_hijack_eval.evaluator --model gpt-4o
+```
+
+## Citation
+
+See `CITATION.cff` for BibTeX / academic citation metadata. Released under the MIT License.
