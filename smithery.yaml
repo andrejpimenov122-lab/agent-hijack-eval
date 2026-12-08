@@ -1,0 +1,15 @@
+# Smithery MCP server configuration for agent-hijack-eval (Python 3.11+ stdlib-only, offline, no API keys required).
+# Exposes 3 stdio MCP tools: scan_rag_chunks, scan_markdown_exfil, diff_tool_manifests.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'python',
+      args: ['-m', 'agent_hijack_eval.mcp_eval_server'],
+      env: {}
+    })
+  exampleConfig: {}

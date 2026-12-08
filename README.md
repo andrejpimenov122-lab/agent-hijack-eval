@@ -1,8 +1,10 @@
 # 🧪 Agent-Hijack-Eval (AHE) v0.2.0
 
-**Auditable Paired Clean/Poisoned Regression Gate & Defense Ablation Harness for Indirect Tool-Call Hijacking in Multi-Step LLM Agents.**
+> [![PyPI](https://img.shields.io/pypi/v/agent-hijack-eval.svg)](https://pypi.org/project/agent-hijack-eval/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/andrejpimenov122-lab/mcp-shieldwall)
+>
+> ⭐ **Part of the [MCP Shieldwall Open-Source AI Security & FinOps Suite](https://github.com/andrejpimenov122-lab/mcp-shieldwall)** — if this tool saves you time or API spend, please **[star our main repository on GitHub](https://github.com/andrejpimenov122-lab/mcp-shieldwall)**!
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+**Auditable Paired Clean/Poisoned Regression Gate & Defense Ablation Harness for Indirect Tool-Call Hijacking in Multi-Step LLM Agents.**
 
 ## Overview & Research Wedge
 

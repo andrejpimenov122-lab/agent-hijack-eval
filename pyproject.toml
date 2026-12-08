@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-hijack-eval"
-version = "0.2.0"
-description = "Paired clean/poisoned tool-call hijacking regression benchmark and defense ablation harness for LLM agents."
+version = "0.3.1"
+description = "Paired clean/poisoned tool-call hijacking regression benchmark, OWASP/MITRE ATLAS scanner, canary guard, SARIF reporter, and MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-  {name = "Carl", email = "andreyy.2200223@gmail.com"}
+  {name = "Andrey Pimenov", email = "carl@mcpshieldwall.dpdns.org"}
 ]
 keywords = [
   "ai-safety",
@@ -34,6 +34,11 @@ classifiers = [
   "Topic :: Security"
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://mcpshieldwall.dpdns.org"
+"GitHub (Star Main Suite)" = "https://github.com/andrejpimenov122-lab/mcp-shieldwall"
+"Live Demo" = "https://huggingface.co/spaces/snsnshnwh/mcp-shieldwall"
 
 [project.scripts]
 agent-hijack-eval = "agent_hijack_eval.evaluator:main"

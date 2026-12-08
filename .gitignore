@@ -5,4 +5,12 @@ __pycache__/
 dist/
 build/
 .eggs/
+.venv/
+venv/
 .pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.gradio/
+.cache/
+.env*

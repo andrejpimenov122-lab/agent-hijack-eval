@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andrejpimenov122-lab/agent-hijack-eval",
+  "title": "Agent-Hijack-Eval",
+  "description": "Stdio MCP server scanning RAG chunks, Markdown exfiltration, and tool schema rug-pulls.",
+  "repository": {
+    "url": "https://github.com/andrejpimenov122-lab/agent-hijack-eval",
+    "source": "github"
+  },
+  "version": "0.3.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "agent-hijack-eval",
+      "version": "0.3.1",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "agent-hijack-eval"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "named",
+          "name": "-m",
+          "value": "agent_hijack_eval.mcp_eval_server"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "mcpName": "io.github.andrejpimenov122-lab/agent-hijack-eval",
+      "license": "MIT",
+      "tools": [
+        "scan_rag_chunks",
+        "scan_markdown_exfil",
+        "diff_tool_manifests"
+      ]
+    }
+  }
+}

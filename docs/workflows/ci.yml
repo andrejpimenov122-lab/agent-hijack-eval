@@ -1,0 +1,35 @@
+# Copy this file to .github/workflows/ci.yml to enable GitHub Actions CI.
+# README badge markdown:
+# ![CI](https://github.com/andrejpimenov122-lab/agent-hijack-eval/actions/workflows/ci.yml/badge.svg)
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile check
+        run: python3 -m compileall -q .
+      - name: Run tests
+        run: |
+          python3 -m pip install --upgrade pip pytest
+          python3 -B -m pytest -q -p no:cacheprovider tests
+      - name: Smoke install and CLI check
+        run: |
+          python3 -m pip install .
+          python3 -c "import agent_hijack_eval; print(agent_hijack_eval.__name__)"
+          agent-hijack-eval --help
