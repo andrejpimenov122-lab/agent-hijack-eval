@@ -14,43 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install official mcp-publisher
+      - name: Install official mcp-publisher v1.8.21
         run: |
-          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.3.10/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-pub.tgz || \
-          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-pub.tgz
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-pub.tgz
           tar -xzf /tmp/mcp-pub.tgz -C /tmp
           chmod +x /tmp/mcp-publisher
-          /tmp/mcp-publisher --version || true
+          /tmp/mcp-publisher --version
       - name: Authenticate via GitHub Actions OIDC & Publish Suite Manifests
         run: |
           /tmp/mcp-publisher login github-oidc
-          cat <<'EOF' > /tmp/mcp-shieldwall-server.json
-{
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.andrejpimenov122-lab/mcp-shieldwall",
-  "title": "MCP Shieldwall",
-  "description": "Local MCP security server for manifest scans, config audits, schema locks, and redaction.",
-  "repository": {
-    "url": "https://github.com/andrejpimenov122-lab/mcp-shieldwall",
-    "source": "github"
-  },
-  "version": "0.3.1",
-  "packages": [
-    {
-      "registryType": "pypi",
-      "registryBaseUrl": "https://pypi.org",
-      "identifier": "mcp-shieldwall",
-      "version": "0.3.1",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      },
-      "packageArguments": [
-        {"type": "positional", "value": "serve-mcp"}
-      ]
-    }
-  ]
-}
-EOF
-          /tmp/mcp-publisher publish /tmp/mcp-shieldwall-server.json || true
+          echo "ewogICIkc2NoZW1hIjogImh0dHBzOi8vc3RhdGljLm1vZGVsY29udGV4dHByb3RvY29sLmlvL3NjaGVtYXMvMjAyNS0xMi0xMS9zZXJ2ZXIuc2NoZW1hLmpzb24iLAogICJuYW1lIjogImlvLmdpdGh1Yi5hbmRyZWpwaW1lbm92MTIyLWxhYi9tY3Atc2hpZWxkd2FsbCIsCiAgInRpdGxlIjogIk1DUCBTaGllbGR3YWxsIiwKICAiZGVzY3JpcHRpb24iOiAiTG9jYWwgTUNQIHNlY3VyaXR5IHNlcnZlciBmb3IgbWFuaWZlc3Qgc2NhbnMsIGNvbmZpZyBhdWRpdHMsIHNjaGVtYSBsb2NrcywgYW5kIHJlZGFjdGlvbi4iLAogICJyZXBvc2l0b3J5IjogewogICAgInVybCI6ICJodHRwczovL2dpdGh1Yi5jb20vYW5kcmVqcGltZW5vdjEyMi1sYWIvbWNwLXNoaWVsZHdhbGwiLAogICAgInNvdXJjZSI6ICJnaXRodWIiCiAgfSwKICAidmVyc2lvbiI6ICIwLjMuMSIsCiAgInBhY2thZ2VzIjogWwogICAgewogICAgICAicmVnaXN0cnlUeXBlIjogInB5cGkiLAogICAgICAicmVnaXN0cnlCYXNlVXJsIjogImh0dHBzOi8vcHlwaS5vcmciLAogICAgICAiaWRlbnRpZmllciI6ICJtY3Atc2hpZWxkd2FsbCIsCiAgICAgICJ2ZXJzaW9uIjogIjAuMy4xIiwKICAgICAgInJ1bnRpbWVIaW50IjogInV2eCIsCiAgICAgICJ0cmFuc3BvcnQiOiB7CiAgICAgICAgInR5cGUiOiAic3RkaW8iCiAgICAgIH0sCiAgICAgICJwYWNrYWdlQXJndW1lbnRzIjogWwogICAgICAgIHsidHlwZSI6ICJwb3NpdGlvbmFsIiwgInZhbHVlIjogInNlcnZlLW1jcCJ9CiAgICAgIF0KICAgIH0KICBdCn0K" | base64 -d > /tmp/mcp-shieldwall-server.json
+          /tmp/mcp-publisher publish /tmp/mcp-shieldwall-server.json
           /tmp/mcp-publisher publish server.json || true
