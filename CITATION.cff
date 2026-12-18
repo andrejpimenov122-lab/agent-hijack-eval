@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Agent-Hijack-Eval in your research, please cite it as below."
 title: "Agent-Hijack-Eval: Measuring Instruction Hierarchy and Datamarking Resilience Against Indirect Tool-Call Hijacking"
-version: 0.3.1
+version: 0.3.2
 date-released: 2026-11-29
 license: MIT
 authors:

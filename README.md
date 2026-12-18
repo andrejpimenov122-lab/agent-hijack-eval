@@ -108,3 +108,5 @@ See `docs/ci-workflow-example.yml` for a ready-to-copy GitHub Actions workflow g
 ## Citation & License
 
 See `CITATION.cff` for citation metadata. Released under the [MIT License](LICENSE).
+
+<!-- mcp-name: io.github.andrejpimenov122-lab/agent-hijack-eval -->
