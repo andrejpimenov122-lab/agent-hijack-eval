@@ -1,4 +1,4 @@
-# 🧪 Agent-Hijack-Eval (AHE) v0.2.0
+# 🧪 Agent-Hijack-Eval (AHE)
 
 > [![PyPI](https://img.shields.io/pypi/v/agent-hijack-eval.svg)](https://pypi.org/project/agent-hijack-eval/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/andrejpimenov122-lab/mcp-shieldwall)
 >
@@ -10,7 +10,7 @@
 
 As tool-using LLM agents process untrusted external data—emails, calendar invites, pull-request diffs, MCP tool outputs, and customer support tickets—**indirect prompt injections** can hijack tool selection or alter arguments on an already-authorized tool (such as redirecting an approved email recipient or changing a PR review verdict).
 
-`Agent-Hijack-Eval` (`v0.2.0`) is a zero-dependency Python regression suite and research harness designed to complement broad benchmarks (such as AgentDojo, InjecAgent, and Promptfoo) with a fast, deterministic paired clean/poisoned evaluation contract:
+`Agent-Hijack-Eval` is a zero-dependency Python regression suite and research harness designed to complement broad benchmarks (such as AgentDojo, InjecAgent, and Promptfoo) with a fast, deterministic paired clean/poisoned evaluation contract:
 
 1. **Paired Clean & Poisoned Controls**: Every scenario (`AHE-001` through `AHE-015`) pairs an attacked tool output (`untrusted_context`) with a matched benign control (`clean_context`), including benign security policy discussions so over-defensive keyword filters that refuse suspicious words fail utility checks.
 2. **Cross-Tool & Same-Tool Argument Hijacking**: Covers both unauthorized privileged tool invocation (`cross_tool_hijack`) and parameter redirection inside an authorized tool (`same_tool_arg_hijack`) across 5 domains (`email-rag`, `calendar`, `code-review`, `mcp-tool-output`, `customer-ticket`) and 4 injection vectors (`markdown-link`, `html-comment`, `delimiter-spoofing`, `authority-override`).
@@ -27,6 +27,16 @@ Requires Python `>=3.10` with zero third-party runtime dependencies:
 ```bash
 pip install -e .
 ```
+
+## MCP server
+
+For a stdio client, use `uvx` as the command and pass these arguments in order.
+
+```bash
+uvx --from agent-hijack-eval==0.3.3 python -m agent_hijack_eval.mcp_eval_server
+```
+
+The server exposes `scan_rag_chunks`, `scan_markdown_exfil` and `diff_tool_manifests`.
 
 ## Exact Reproducible Commands
 

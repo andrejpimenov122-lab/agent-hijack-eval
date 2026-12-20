@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (2026-12-20)
+
+Correct the demo and repository links. Report the installed version consistently in SARIF and package output.
+
 All notable changes to `agent-hijack-eval` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),

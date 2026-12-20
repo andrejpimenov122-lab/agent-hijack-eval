@@ -4,6 +4,8 @@ import re
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
+from . import __version__
+
 
 _SARIF_SCHEMA = (
     "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/"
@@ -57,7 +59,7 @@ def _message(finding: dict, case_id: str, outcome: str) -> str:
 
 
 def build_sarif_report(
-    findings: list[dict], tool_name: str = "agent-hijack-eval", version: str = "0.3.0"
+    findings: list[dict], tool_name: str = "agent-hijack-eval", version: str = __version__
 ) -> dict:
     """Return a SARIF 2.1.0 run with one result per finding.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-hijack-eval"
-version = "0.3.2"
+version = "0.3.3"
 description = "Paired clean/poisoned tool-call hijacking regression benchmark, OWASP/MITRE ATLAS scanner, canary guard, SARIF reporter, and MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,7 +38,8 @@ dependencies = []
 [project.urls]
 Homepage = "https://mcpshieldwall.dpdns.org"
 "GitHub (Star Main Suite)" = "https://github.com/andrejpimenov122-lab/mcp-shieldwall"
-"Live Demo" = "https://huggingface.co/spaces/snsnshnwh/mcp-shieldwall"
+Repository = "https://github.com/andrejpimenov122-lab/agent-hijack-eval"
+"Live Demo" = "https://huggingface.co/spaces/snsnshnwh/agent-hijack-eval"
 
 [project.scripts]
 agent-hijack-eval = "agent_hijack_eval.evaluator:main"
